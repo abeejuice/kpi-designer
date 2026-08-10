@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ROLE_TITLE}} — KPI Scorecard</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    line-height: 1.4;
+  }
+  header { border-bottom: 3px solid #1a1a1a; padding-bottom: 12px; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px 0; }
+  .mandate { font-size: 13px; color: #555; margin: 0; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #555;
+    margin: 24px 0 8px 0;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 8px; vertical-align: top; border-bottom: 1px solid #e5e5e5; }
+  th { background: #f4f4f4; font-weight: 600; }
+  .weight { font-weight: 700; white-space: nowrap; }
+  .cadence { display: inline-block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; padding: 1px 6px; border-radius: 3px; margin-top: 4px; }
+  .cadence.weekly { background: #2f6f4f; }
+  .cadence.quarterly { background: #2f4f6f; }
+  .channel-name { font-weight: 600; }
+  .weights-total { text-align: right; font-size: 11.5px; color: #666; margin-top: 4px; }
+  .target-line { font-size: 11px; color: #333; margin-top: 3px; }
+  .target-line strong { font-weight: 600; }
+  .guardrail-line { font-size: 11px; color: #6a4c00; margin-top: 2px; }
+  .band-legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px 0; font-size: 10.5px; }
+  .band-legend .band { padding: 2px 7px; border-radius: 3px; color: #fff; }
+  .band-legend .missed { background: #a33; }
+  .band-legend .partial { background: #b8860b; }
+  .band-legend .hit { background: #2f6f4f; }
+  .band-legend .exceeded { background: #2f4f8f; }
+  .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 4px; }
+  .week-card { border: 1px solid #ddd; border-radius: 4px; padding: 8px 10px; font-size: 11.5px; }
+  .week-card .week-label { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #555; margin-bottom: 4px; }
+  .notes { font-size: 11.5px; color: #555; margin-top: 6px; }
+  footer { margin-top: 28px; font-size: 10.5px; color: #999; border-top: 1px solid #e5e5e5; padding-top: 8px; }
+  @media print {
+    body { padding: 0; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>{{ROLE_TITLE}} — KPI Scorecard</h1>
+  <p class="mandate">{{ONE_LINE_MANDATE}}</p>
+</header>
+
+<h2>Weighted Channels & KPIs</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:16%">Channel</th>
+      <th style="width:8%">Weight</th>
+      <th style="width:38%">Input KPI</th>
+      <th style="width:38%">Output KPI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Repeat this <tr> block once per channel -->
+    <tr>
+      <td class="channel-name">{{CHANNEL_NAME}}</td>
+      <td class="weight">{{WEIGHT_PCT}}%</td>
+      <td>
+        {{INPUT_KPI_DESCRIPTION}}
+        <div class="target-line"><strong>Target:</strong> {{INPUT_KPI_TARGET}}</div>
+        <!-- If this input KPI is gameable, fuse the counter-metric into the same target rather than adding a new row, e.g. "≤2hr response time, provided CSAT stays ≥4/5" -->
+        <div class="guardrail-line">{{OPTIONAL_GUARDRAIL_NOTE}}</div>
+        <div><span class="cadence weekly">Reviewed Weekly</span></div>
+      </td>
+      <td>
+        {{OUTPUT_KPI_DESCRIPTION}}
+        <div class="target-line"><strong>Target:</strong> {{OUTPUT_KPI_TARGET}}</div>
+        <div><span class="cadence quarterly">Reviewed Quarterly</span></div>
+      </td>
+    </tr>
+    <!-- End repeat -->
+  </tbody>
+</table>
+<p class="weights-total">Weights must total 100%.</p>
+<div class="band-legend">
+  <span class="band missed">Missed &lt;60%</span>
+  <span class="band partial">Partial 60&ndash;79% (a healthy result, not a failure)</span>
+  <span class="band hit">Hit 80&ndash;99% (genuinely good)</span>
+  <span class="band exceeded">Exceeded 100%+ (rare — call it out and reward it)</span>
+</div>
+
+<h2>Monthly Task Segmentation</h2>
+<div class="month-grid">
+  <!-- Repeat this .week-card block for each week (typically 4) -->
+  <div class="week-card">
+    <div class="week-label">Week 1</div>
+    {{WEEK_1_TASKS}}
+  </div>
+  <div class="week-card">
+    <div class="week-label">Week 2</div>
+    {{WEEK_2_TASKS}}
+  </div>
+  <div class="week-card">
+    <div class="week-label">Week 3</div>
+    {{WEEK_3_TASKS}}
+  </div>
+  <div class="week-card">
+    <div class="week-label">Week 4</div>
+    {{WEEK_4_TASKS}}
+  </div>
+</div>
+<p class="notes">{{OPTIONAL_SEGMENTATION_NOTES}}</p>
+
+<footer>
+  KPI scorecard generated {{DATE}}. Input KPIs are activity-based and owned by the person doing the work — reviewed weekly so effort can be corrected quickly. Output KPIs are outcome-based — reviewed quarterly to allow enough time for signal to emerge from noise. Targets are set to be hard: 100%+ attainment should be rare. If a channel clears 100% for several cycles running, that's a signal the target has gone soft, not that the bar should stay put — revisit it at the next review.
+</footer>
+
+</body>
+</html>
